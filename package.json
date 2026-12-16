@@ -9,6 +9,10 @@
   "engines": {
     "node": ">=22"
   },
+  "overrides": {
+    "effect": ">3.22.0 <4",
+    "deepmerge-ts": ">=8.0.0"
+  },
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
