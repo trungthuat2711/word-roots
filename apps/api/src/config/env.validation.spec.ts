@@ -5,6 +5,7 @@ describe("validateEnv", () => {
     NODE_ENV: "development",
     API_PORT: "4000",
     WEB_ORIGIN: "http://localhost:3000",
+    DATABASE_URL: "postgresql://user:pass@localhost:5432/db?schema=public",
   };
 
   it("accepts a valid configuration", () => {
@@ -23,6 +24,10 @@ describe("validateEnv", () => {
 
   it("rejects an unknown environment", () => {
     expect(() => validateEnv({ ...valid, NODE_ENV: "staging" })).toThrow();
+  });
+
+  it("rejects a non-postgres database url", () => {
+    expect(() => validateEnv({ ...valid, DATABASE_URL: "mysql://localhost/db" })).toThrow();
   });
 
   it("rejects missing variables", () => {

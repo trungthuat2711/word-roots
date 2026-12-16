@@ -25,6 +25,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run db:generate -w apps/api
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
@@ -44,3 +45,4 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
+      - run: npm audit --omit=dev --audit-level=high
