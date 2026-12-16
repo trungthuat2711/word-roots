@@ -15,6 +15,11 @@ export class EnvironmentVariables {
     message: "WEB_ORIGIN must be an origin without a trailing slash or path",
   })
   WEB_ORIGIN!: string;
+
+  @Matches(/^postgres(ql)?:\/\/\S+$/, {
+    message: "DATABASE_URL must be a PostgreSQL connection string",
+  })
+  DATABASE_URL!: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {
